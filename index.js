@@ -56,7 +56,7 @@ const startServer = async () => {
 
   app.use((req, res, next) => {
     const origin = req.headers.origin;
-    const allowedOrigins = FORNTEND_URL.split(",").map((url) => url.trim().replace(/\/$/, ""));
+    const allowedOrigins = FORNTEND_URL.split(",");
     if (allowedOrigins.includes(origin)) {
       res.header("Access-Control-Allow-Origin", origin);
     }
