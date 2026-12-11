@@ -1,0 +1,65 @@
+
+# Dependencies
+node_modules/
+vendor/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Build files
+dist/
+build/
+out/
+
+# Logs
+*.log
+logs/
+
+# IDE and editors
+.vscode/
+.idea/
+*.sublime-workspace
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.swp
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+.pytest_cache/
+
+# Java
+*.class
+target/
+.gradle/
+bin/
+
+# Laravel
+/storage/*.key
+/storage/framework/
+bootstrap/cache/
+
+# React
+.next/
+coverage/
+
+# Database
+*.sqlite
+*.db
+
+# Secrets and certificates
+*.pem
+*.key
+*.crt
