@@ -16,8 +16,6 @@ const signup = async (req, res, next) => {
   try {
     const { email, password, name } = req.body;
 
-    console.log("dsgsjgjsdgjhgd")
-
     // CHECK IF ADMIN ALREADY EXISTS OR NOT
     if (await Admin.findOne({ email })) {
       return throwHttpError(
