@@ -7,11 +7,12 @@ import HttpError from "./src/interface/httpError.js";
 import { error, info } from "./src/library/Logging.js";
 import { router as userRoutes } from "./src/routes/user/index.routes.js";
 import { router as adminRoutes } from "./src/routes/admin/index.routes.js";
-import dns from "node:dns";
+import dns from "node:dns"
 
 const app = express();
 // CommonJS
-dns.setServers(["8.8.8.8", "1.1.1.1"]);
+// const dns = require('node:dns');
+dns.setServers(['8.8.8.8', '1.1.1.1']);
 
 // Or ES Modules
 // import dns from 'node:dns';
@@ -55,7 +56,7 @@ const startServer = async () => {
 
   app.use((req, res, next) => {
     const origin = req.headers.origin;
-    const allowedOrigins = FORNTEND_URL.split(",");
+    const allowedOrigins = FORNTEND_URL.split(",").map((url) => url.trim().replace(/\/$/, ""));
     if (allowedOrigins.includes(origin)) {
       res.header("Access-Control-Allow-Origin", origin);
     }
